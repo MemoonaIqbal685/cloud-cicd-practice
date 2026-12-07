@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SaaS LIMS — User Personas (Step 4)</title>
+<style>
+  @page {
+    size: A4 landscape;
+    margin: 12mm 15mm;
+    background-color: #f8fafc;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: #0f172a;
+    background-color: #f8fafc;
+  }
+
+  /* PAGE / FRAME CONTAINER */
+  .persona-page {
+    page-break-after: always;
+    height: 100%;
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+  }
+
+  .persona-page:last-child {
+    page-break-after: avoid;
+  }
+
+  /* TOP HEADER BAR */
+  .header-bar {
+    background-color: #0f172a;
+    color: #ffffff;
+    padding: 12px 20px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    display: table;
+    width: 100%;
+  }
+
+  .header-left {
+    display: table-cell;
+    vertical-align: middle;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: #94a3b8;
+  }
+
+  .header-right {
+    display: table-cell;
+    text-align: right;
+    vertical-align: middle;
+    font-size: 12px;
+    font-weight: 600;
+    color: #38bdf8;
+  }
+
+  /* MAIN GRID LAYOUT */
+  .layout-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 16px 0;
+    margin-left: -16px;
+    margin-right: -16px;
+  }
+
+  .col-left {
+    display: table-cell;
+    width: 30%;
+    vertical-align: top;
+  }
+
+  .col-right {
+    display: table-cell;
+    width: 70%;
+    vertical-align: top;
+  }
+
+  /* PROFILE CARD */
+  .profile-card {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.03);
+  }
+
+  .avatar-box {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background-color: #e2e8f0;
+    border: 3px solid #0f172a;
+    margin: 0 auto 12px auto;
+    line-height: 84px;
+    font-size: 32px;
+    color: #475569;
+  }
+
+  .persona-name {
+    font-size: 20px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 4px;
+  }
+
+  .persona-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #2563eb;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .tag-container {
+    margin-bottom: 16px;
+  }
+
+  .badge-tag {
+    display: inline-block;
+    background: #f1f5f9;
+    color: #334155;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 12px;
+    margin: 2px;
+    border: 1px solid #e2e8f0;
+  }
+
+  .quote-box {
+    background-color: #f8fafc;
+    border-left: 3px solid #2563eb;
+    padding: 10px;
+    font-size: 11px;
+    font-style: italic;
+    color: #475569;
+    text-align: left;
+    border-radius: 0 6px 6px 0;
+  }
+
+  /* DETAILS CONTENT */
+  .details-grid {
+    display: table;
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 12px;
+    margin-top: -12px;
+  }
+
+  .grid-row {
+    display: table-row;
+  }
+
+  .grid-cell {
+    display: table-cell;
+    width: 50%;
+    vertical-align: top;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 14px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+  }
+
+  .cell-title {
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+    padding-bottom: 4px;
+    border-bottom: 2px solid #f1f5f9;
+    display: flex;
+    align-items: center;
+  }
+
+  .title-blue { color: #0284c7; border-color: #bae6fd; }
+  .title-green { color: #166534; border-color: #bbf7d0; }
+  .title-red { color: #9f1239; border-color: #fecdd3; }
+  .title-purple { color: #6b21a8; border-color: #e9d5ff; }
+
+  ul.detail-list {
+    list-style-type: disc;
+    padding-left: 16px;
+    font-size: 11px;
+    line-height: 1.5;
+    color: #334155;
+  }
+
+  ul.detail-list li {
+    margin-bottom: 6px;
+  }
+
+  ul.detail-list li:last-child {
+    margin-bottom: 0;
+  }
+</style>
+</head>
+<body>
+
+  <!-- PERSONA 1 — THE RECEPTIONIST -->
+  <div class="persona-page">
+    <div class="header-bar">
+      <div class="header-left">User Persona 1 of 3</div>
+      <div class="header-right">Role: Front-Desk & Patient Intake</div>
+    </div>
+
+    <div class="layout-table">
+      <div class="col-left">
+        <div class="profile-card">
+          <div class="avatar-box">👩‍💼</div>
+          <div class="persona-name">Sana Tariq</div>
+          <div class="persona-title">Front-Desk Receptionist</div>
+          
+          <div class="tag-container">
+            <span class="badge-tag">Age: 26</span>
+            <span class="badge-tag">Experience: 3 Yrs</span>
+            <span class="badge-tag">CareLink Diagnostic Lab</span>
+          </div>
+
+          <div class="quote-box">
+            "Morning rush hours are chaotic. If registration takes more than 2 minutes per patient, the queue spills out the front door."
+          </div>
+        </div>
+      </div>
+
+      <div class="col-right">
+        <div class="details-grid">
+          <div class="grid-row">
+            <div class="grid-cell">
+              <div class="cell-title title-blue">📋 Daily Tasks</div>
+              <ul class="detail-list">
+                <li>Register new and returning patients during morning rush (8 AM - 12 PM).</li>
+                <li>Assign test packages, calculate discounts, and generate bill receipts.</li>
+                <li>Print barcode stickers for sample collection tubes.</li>
+                <li>Hand over physical printed reports to visiting patients.</li>
+              </ul>
+            </div>
+
+            <div class="grid-cell">
+              <div class="cell-title title-green">🎯 Goals</div>
+              <ul class="detail-list">
+                <li>Process patient check-ins in under 60 seconds.</li>
+                <li>Maintain 100% accuracy in patient contact numbers and test entries.</li>
+                <li>Provide a seamless, friendly registration experience without delays.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="grid-row">
+            <div class="grid-cell">
+              <div class="cell-title title-red">😤 Frustrations with Current System</div>
+              <ul class="detail-list">
+                <li>Re-entering full personal details for returning patients takes too long.</li>
+                <li>Cluttered, multi-tab interface causes accidental clicks and mistakes.</li>
+                <li>Frequent printer disconnects while printing barcode labels.</li>
+                <li>Patients constantly asking for status updates in person.</li>
+              </ul>
+            </div>
+
+            <div class="grid-cell">
+              <div class="cell-title title-purple">✨ Needs from New Software</div>
+              <ul class="detail-list">
+                <li>1-Click Quick Registration with Phone # auto-complete.</li>
+                <li>Clean, single-screen billing & barcode printing workflow.</li>
+                <li>Automated SMS/WhatsApp notifications so patients don't queue just to check status.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PERSONA 2 — THE LAB TECHNICIAN -->
+  <div class="persona-page">
+    <div class="header-bar">
+      <div class="header-left">User Persona 2 of 3</div>
+      <div class="header-right">Role: Sample Processing & Testing</div>
+    </div>
+
+    <div class="layout-table">
+      <div class="col-left">
+        <div class="profile-card">
+          <div class="avatar-box">👨‍🔬</div>
+          <div class="persona-name">Ali Raza</div>
+          <div class="persona-title">Senior Lab Technician</div>
+          
+          <div class="tag-container">
+            <span class="badge-tag">Age: 32</span>
+            <span class="badge-tag">Experience: 7 Yrs</span>
+            <span class="badge-tag">CareLink Diagnostic Lab</span>
+          </div>
+
+          <div class="quote-box">
+            "One typo in a blood parameter can lead to a misdiagnosis. I need a clean interface that flags abnormal values immediately."
+          </div>
+        </div>
+      </div>
+
+      <div class="col-right">
+        <div class="details-grid">
+          <div class="grid-row">
+            <div class="grid-cell">
+              <div class="cell-title title-blue">📋 Sample Processing & Tasks</div>
+              <ul class="detail-list">
+                <li>Receive blood/urine samples from phlebotomy and scan barcode tags.</li>
+                <li>Operate automated analyzers and manually input results for non-interfaced tests.</li>
+                <li>Cross-check test values against normal biological reference ranges.</li>
+                <li>Flag critical values and forward reports to Pathologist for verification.</li>
+              </ul>
+            </div>
+
+            <div class="grid-cell">
+              <div class="cell-title title-green">🎯 Goals</div>
+              <ul class="detail-list">
+                <li>Zero data-entry errors when entering test readings.</li>
+                <li>Process high batch volumes (100+ samples/day) without bottlenecking.</li>
+                <li>Ensure fast turnaround time (TAT) for emergency/urgent samples.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="grid-row">
+            <div class="grid-cell">
+              <div class="cell-title title-red">🛑 What Slows Them Down</div>
+              <ul class="detail-list">
+                <li>Manual keying of analyzer results due to missing machine integration.</li>
+                <li>Unclear visual cues for out-of-range test values.</li>
+                <li>Misplaced or damaged barcode labels forcing manual patient searches.</li>
+                <li>Having to switch between multiple software windows to view patient history.</li>
+              </ul>
+            </div>
+
+            <div class="grid-cell">
+              <div class="cell-title title-purple">✨ Needs from New Software</div>
+              <ul class="detail-list">
+                <li>Direct barcode scanner integration for instant sample identification.</li>
+                <li>Automated visual highlighting (bold red) for abnormal/critical test results.</li>
+                <li>Batch-entry forms allowing rapid result input across multiple samples.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PERSONA 3 — THE PATIENT -->
+  <div class="persona-page">
+    <div class="header-bar">
+      <div class="header-left">User Persona 3 of 3</div>
+      <div class="header-right">Role: Diagnostic End-User</div>
+    </div>
+
+    <div class="layout-table">
+      <div class="col-left">
+        <div class="profile-card">
+          <div class="avatar-box">👨‍💼</div>
+          <div class="persona-name">Tariq Mahmood</div>
+          <div class="persona-title">Corporate Manager (Patient)</div>
+          
+          <div class="tag-container">
+            <span class="badge-tag">Age: 45</span>
+            <span class="badge-tag">Regular Health Checks</span>
+            <span class="badge-tag">Tech-Savvy</span>
+          </div>
+
+          <div class="quote-box">
+            "I don't have time to travel back to the lab just to pick up a piece of paper. I want my report delivered directly to my phone."
+          </div>
+        </div>
+      </div>
+
+      <div class="col-right">
+        <div class="details-grid">
+          <div class="grid-row">
+            <div class="grid-cell">
+              <div class="cell-title title-blue">📋 Booking & Receiving Reports</div>
+              <ul class="detail-list">
+                <li>Schedules routine health checkups and blood tests every 6 months.</li>
+                <li>Prefers digital payment methods (Credit Card / Mobile Wallet).</li>
+                <li>Expects instant digital access to PDF reports on mobile.</li>
+                <li>Shares test reports directly with his personal doctor via WhatsApp.</li>
+              </ul>
+            </div>
+
+            <div class="grid-cell">
+              <div class="cell-title title-green">💻 Online Consultation Needs</div>
+              <ul class="detail-list">
+                <li>Quick tele-consultation link with a pathologist to discuss abnormal results.</li>
+                <li>Clear, plain-English summary of diagnostic findings before doctor visit.</li>
+                <li>Easy access to historic test trends (e.g., Lipid profile over the past year).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="grid-row">
+            <div class="grid-cell">
+              <div class="cell-title title-red">😟 What Makes Them Anxious</div>
+              <ul class="detail-list">
+                <li>Uncertainty about report delivery times when waiting for critical results.</li>
+                <li>Fear of sample mix-ups or lost test samples.</li>
+                <li>Long waiting times in crowded lab reception areas.</li>
+                <li>Confusing medical jargon on test reports without reference context.</li>
+              </ul>
+            </div>
+
+            <div class="grid-cell">
+              <div class="cell-title title-purple">✨ Needs from New Software</div>
+              <ul class="detail-list">
+                <li>Automated WhatsApp notification with a 1-click PDF download link.</li>
+                <li>Real-time sample tracking badge (e.g., "Sample In-Analysis").</li>
+                <li>Integrated tele-meeting join button directly inside the report portal.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
