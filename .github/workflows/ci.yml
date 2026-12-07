@@ -1,0 +1,22 @@
+# Basic configuration example
+app:
+  name: my-service
+  version: "1.0.0"
+  debug: false
+  port: 8080
+
+database:
+  host: localhost
+  port: 5432
+  credentials:
+    username: admin
+    password: secret_password
+
+features:
+  - authentication
+  - logging
+  - caching
+
+notes: |
+  This is a multi-line string.
+  Line breaks are preserved.
