@@ -1,22 +1,27 @@
-# Basic configuration example
-app:
-  name: my-service
-  version: "1.0.0"
-  debug: false
-  port: 8080
+name: University Website CI
 
-database:
-  host: localhost
-  port: 5432
-  credentials:
-    username: admin
-    password: secret_password
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
 
-features:
-  - authentication
-  - logging
-  - caching
+jobs:
+  test-website:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get Website Code
+        uses: actions/checkout@v4
 
-notes: |
-  This is a multi-line string.
-  Line breaks are preserved.
+      - name: Check Website File
+        run: |
+          test -f index.html
+          echo "Website file found"
+
+      - name: Test HTML Content
+        run: |
+          grep -qi "<html" index.html
+          grep -qi "University Portal" index.html
+          echo "Website test passed"
+
+      - name: Complete Workflow
+        run: echo "CI pipeline completed successfully"
